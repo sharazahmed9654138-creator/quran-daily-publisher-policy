@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy information for Quran Daily Publisher, a local Quran reminder video application.">
+  <title>Privacy Policy | Quran Daily Publisher</title>
+  <style>
+    :root { color-scheme: light; --ink: #183337; --muted: #52666a; --paper: #f5f7f3; --card: #fff; --line: #dce5df; --green: #17685d; --gold: #b38a3c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    header { padding: 3.5rem 1.25rem 2.5rem; color: #f7f5e9; background: linear-gradient(135deg, #12343a, #17685d); border-bottom: 4px solid var(--gold); }
+    .wrap { width: min(850px, calc(100% - 2rem)); margin: 0 auto; }
+    .eyebrow { margin: 0 0 .5rem; color: #e6cc8e; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.12; }
+    header p:last-child { max-width: 650px; margin: 1rem 0 0; color: #e0ece5; }
+    main { padding: 2rem 0 3.5rem; }
+    article { padding: clamp(1.25rem, 4vw, 2.5rem); background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 14px 36px #1833370d; }
+    h2 { margin: 2rem 0 .55rem; color: var(--green); font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; line-height: 1.3; }
+    h2:first-child { margin-top: 0; }
+    p { margin: .65rem 0; }
+    ul { padding-left: 1.3rem; }
+    li { margin: .45rem 0; }
+    a { color: #125e55; text-underline-offset: .16em; }
+    .notice { margin: 1.25rem 0; padding: 1rem 1.1rem; background: #fbf6e9; border-left: 4px solid var(--gold); border-radius: 8px; }
+    .placeholder { color: #714f13; font-weight: 700; }
+    .meta { color: var(--muted); font-size: .92rem; }
+    footer { padding: 1.5rem 0 2rem; color: var(--muted); font-size: .9rem; }
+    @media (prefers-reduced-motion: no-preference) { article { animation: arrive .35s ease-out both; } @keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">Quran Daily Publisher</p>
+      <h1>Privacy Policy</h1>
+      <p>How the current local video workflow handles information, and what is planned if account connection is added later.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <p class="meta"><strong>Effective date:</strong> <span class="placeholder">[INSERT EFFECTIVE DATE]</span><br>
+      <strong>Developer/operator:</strong> <span class="placeholder">[INSERT DEVELOPER OR OPERATOR NAME]</span></p>
+
+      <div class="notice"><strong>Draft for completion:</strong> Replace the clearly marked placeholders with accurate contact and date details before publishing this page. This page describes the current local-only application and separates planned Meta features from features that exist today.</div>
+
+      <h2>What the application does today</h2>
+      <p>Quran Daily Publisher currently runs a local workflow that retrieves Quran source material and creates a reminder video on the user's computer. It does not currently connect to Facebook or Instagram, request Meta authorization, or publish content to social media.</p>
+
+      <h2>Information stored locally</h2>
+      <p>The application keeps its working data in the user's private application data folder (on Windows, normally <code>%LOCALAPPDATA%\QuranDailyPublisher</code>; otherwise, normally <code>~/.local/share/QuranDailyPublisher</code>). The current workflow stores:</p>
+      <ul>
+        <li>A local SQLite database containing the sequential Quran progress cursor and records of generated dates, selected sequence indices, and output video paths.</li>
+        <li>Cached Tanzil Quran text and chapter metadata used by the workflow.</li>
+        <li>Generated MP4 videos and JSON attribution sidecars. A sidecar includes the selected ayah text and references, translation text and footnotes returned by QuranEnc, source/version and license information, audio-source references, and generation metadata.</li>
+      </ul>
+      <p>Recitation audio is downloaded temporarily for rendering and is removed with the temporary working directory after the workflow finishes. The current application does not require Meta credentials, passwords, or access tokens and does not store them.</p>
+      <p>These files are stored locally, not in an application-operated cloud account. Anyone with access to the computer account or its files may be able to access them. The application does not currently provide a separate account-based data deletion service; users can close the application and remove its local data folder themselves, understanding that this also removes saved videos, cached sources, and progress.</p>
+
+      <h2>Source-service requests</h2>
+      <p>To create a video, the application makes HTTPS requests to its configured Quran text, translation, and recitation sources, including Tanzil, QuranEnc, and Quran Foundation/QuranicAudio. Those services and the user's network provider may receive ordinary connection information such as an IP address and request metadata. Their own privacy practices apply to information they receive. The application does not send the local SQLite progress database or generated video to these sources as part of the described retrieval workflow.</p>
+
+      <h2>Planned Meta account connection</h2>
+      <p>Facebook and Instagram connection and publishing are planned, but are not implemented in the current application. No Meta OAuth flow or token storage is active today.</p>
+      <p>The current design proposes that, if these features are implemented, OAuth access tokens and the Meta App Secret will be stored in the operating system's credential store, rather than in the source code or SQLite database. Non-secret connection details such as selected account identifiers, granted permission names, and token expiry information may be stored locally. This describes a plan, not a guarantee about a released feature; the policy should be updated to match the implementation before account connection is offered.</p>
+
+      <h2>Sale of information</h2>
+      <p>The developer/operator does not sell user information.</p>
+
+      <h2>Contact about privacy</h2>
+      <p>For privacy questions or requests, contact: <span class="placeholder">[INSERT PRIVACY CONTACT EMAIL OR POSTAL ADDRESS]</span>.</p>
+
+      <h2>Changes to this page</h2>
+      <p>If the application's data practices change, this page should be revised to describe the actual behavior. The effective date above should be updated when a revised version is published.</p>
+    </article>
+    <footer><div class="wrap">Quran Daily Publisher · Privacy information for the local application.</div></footer>
+  </main>
+</body>
+</html>
